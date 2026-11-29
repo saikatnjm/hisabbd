@@ -23,6 +23,7 @@ import { electricityUnitsAppliancesGuide } from "./electricity-units-appliances/
 import { labourAct2026AmendmentGuide } from "./labour-act-2026-amendment/meta";
 import { gratuityCalculationGuide } from "./gratuity-calculation/meta";
 import { houseRentLawGuide } from "./house-rent-law/meta";
+import { bazarCostTrackingGuide } from "./bazar-cost-tracking/meta";
 import type { GuideMeta } from "./types";
 
 export { GUIDES_PATH, guidePath } from "./paths";
@@ -59,6 +60,7 @@ export const guides: readonly GuideMeta[] = [
   labourAct2026AmendmentGuide,
   gratuityCalculationGuide,
   houseRentLawGuide,
+  bazarCostTrackingGuide,
 ];
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

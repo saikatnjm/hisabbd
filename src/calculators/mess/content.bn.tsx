@@ -1,6 +1,7 @@
 import { LazyLink as Link } from "@/components/ui/lazy-link";
 import { calculatorPath } from "@/calculators/paths";
 import { ContentSection } from "@/components/ui/content-section";
+import { guidePath } from "@/guides/paths";
 import { localePath } from "@/i18n/locales";
 
 const link = "font-semibold text-brand-700 underline underline-offset-4";
@@ -77,7 +78,14 @@ export function MessCalculatorContentBn() {
         <ul>
           <li>প্রতিদিনের মিল খাতায় বা গ্রুপে লিখে রাখুন; মাস শেষে মনে করে লিখলে ভুল হয়।</li>
           <li>অতিথির মিল যিনি অতিথি এনেছেন তাঁর মিলে যোগ করুন। আধা মিল 0.5 ধরা যায়।</li>
-          <li>সদস্যের নিজের করা বাজারের রসিদ রাখুন, আর সেই খরচ বাজার খরচ ও তাঁর জমা দুই জায়গাতেই ধরুন।</li>
+          <li>
+            সদস্যের নিজের করা বাজারের রসিদ রাখুন, আর সেই খরচ বাজার খরচ ও তাঁর জমা দুই জায়গাতেই ধরুন। প্রতিটি জিনিস সহজে লিখে
+            রাখার নিয়ম আছে{" "}
+            <Link href={localePath("bn", guidePath("bazar-cost-tracking"))} className={link}>
+              মাসের বাজার খরচের হিসাব
+            </Link>{" "}
+            গাইডে।
+          </li>
           <li>স্থির খরচ কীভাবে ভাগ হবে (সমান, নাকি মিল অনুযায়ী), মাসের শুরুতেই ঠিক করে নিন।</li>
           <li>
             মাস শেষে ফলের লেখাটি কপি করে মেসের গ্রুপে শেয়ার করুন; শতকরা হিসাবের জন্য{" "}

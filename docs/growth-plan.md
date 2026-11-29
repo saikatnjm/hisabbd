@@ -136,6 +136,7 @@ Research ran in parallel (competitor scan, seasonal calendar, mess and cash keyw
 | ✅ Time calculator (hours and minutes) | Add or subtract durations → hours and minutes, decimal hours, minutes, days | “ঘণ্টা মিনিট যোগ”, “time calculator”; pairs with work hours and overtime |
 | ✅ Unit price comparison | 2–10 packs → price per kg, litre or piece (hali = 4, dozen = 12), cheapest and saving | “কোনটা সস্তা”, “কেজি প্রতি দাম”; every shopping trip |
 | ✅ House rent law guide | Premises Rent Control Act 1991 quoted section by section (standard rent s.15, advance s.10, receipts s.13, eviction s.18); common myths checked against the text | “বাড়ি ভাড়া আইন”; tenants and landlords, especially near January rent rises |
+| ✅ Bazar cost guide + Bazar Hisab link | Guide `/guides/bazar-cost-tracking`: what to write per purchase, price per kg, how long rice lasts, monthly groups. Links to the separate Bazar Hisab app (voice grocery log, personal data on the phone and the owner's Drive), which lives off-site (Cloudflare Pages) because HisabBD keeps no personal data; reached via the nav link and `/bazar` redirects (`src/config/bazar.ts`). Added 29 Nov 2026 | “বাজার খরচের হিসাব”, “মাসের বাজারের হিসাব”; a monthly habit that pairs with unit price and mess meal |
 
 **Watch list: build the same day the official text appears** (from the seasonal research, 2 Nov 2026):
 

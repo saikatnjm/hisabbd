@@ -21,6 +21,8 @@ export interface UiStrings {
     /** Breadcrumb segment for the calculators index. */
     calculators: string;
     guides: string;
+    /** Bazar Hisab, the separate grocery-expense app (src/config/bazar.ts). */
+    bazar: string;
     /** Label and text of the language switcher (names the OTHER language). */
     switchLocale: string;
     switchLocaleLabel: string;
@@ -137,6 +139,7 @@ const en: UiStrings = {
     menu: "Menu",
     calculators: "Calculators",
     guides: "Guides",
+    bazar: "Bazar Hisab",
     switchLocale: "বাংলা",
     switchLocaleLabel: "বাংলায় দেখুন",
   },
@@ -245,6 +248,7 @@ const bn: UiStrings = {
     menu: "মেনু",
     calculators: "ক্যালকুলেটর",
     guides: "গাইড",
+    bazar: "বাজার হিসাব",
     switchLocale: "English",
     switchLocaleLabel: "View in English",
   },

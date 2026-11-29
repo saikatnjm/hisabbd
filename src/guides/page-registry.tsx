@@ -74,6 +74,9 @@ import { gratuityCalculationGuide } from "./gratuity-calculation/meta";
 import { HouseRentLawGuideContent } from "./house-rent-law/content";
 import { HouseRentLawGuideContentBn } from "./house-rent-law/content.bn";
 import { houseRentLawGuide } from "./house-rent-law/meta";
+import { BazarCostTrackingGuideContent } from "./bazar-cost-tracking/content";
+import { BazarCostTrackingGuideContentBn } from "./bazar-cost-tracking/content.bn";
+import { bazarCostTrackingGuide } from "./bazar-cost-tracking/meta";
 import type { GuideMeta } from "./types";
 
 export interface GuidePageEntry {
@@ -114,6 +117,7 @@ const entries: GuidePageEntry[] = [
   { meta: labourAct2026AmendmentGuide, Content: LabourAct2026AmendmentGuideContent, ContentBn: LabourAct2026AmendmentGuideContentBn },
   { meta: gratuityCalculationGuide, Content: GratuityCalculationGuideContent, ContentBn: GratuityCalculationGuideContentBn },
   { meta: houseRentLawGuide, Content: HouseRentLawGuideContent, ContentBn: HouseRentLawGuideContentBn },
+  { meta: bazarCostTrackingGuide, Content: BazarCostTrackingGuideContent, ContentBn: BazarCostTrackingGuideContentBn },
 ];
 
 export const guidePages: Record<string, GuidePageEntry> = Object.fromEntries(

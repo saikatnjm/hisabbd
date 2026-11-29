@@ -1,6 +1,7 @@
 import { LazyLink as Link } from "@/components/ui/lazy-link";
 import { calculatorPath } from "@/calculators/paths";
 import { ContentSection } from "@/components/ui/content-section";
+import { guidePath } from "@/guides/paths";
 import { localePath } from "@/i18n/locales";
 
 const link = "font-semibold text-brand-700 underline underline-offset-4";
@@ -77,6 +78,13 @@ export function UnitPriceCalculatorContentBn() {
           <li>“দাম তুলনা করুন” চেপে দেখুন কোনটা সস্তা, প্রতিটার একক দাম আর কত সাশ্রয় হবে।</li>
         </ol>
         <p>সব হিসাব আপনার ফোনেই হয়; দাম কোথাও পাঠানো হয় না।</p>
+        <p>
+          পুরো মাসের বাজার এক জায়গায় রাখতে, কেজি প্রতি দাম আর চাল-ডাল কতদিন চলে সহ, পড়ুন{" "}
+          <Link href={localePath("bn", guidePath("bazar-cost-tracking"))} className={link}>
+            মাসের বাজার খরচের হিসাব কীভাবে রাখবেন
+          </Link>
+          ।
+        </p>
       </ContentSection>
     </>
   );

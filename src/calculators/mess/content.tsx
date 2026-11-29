@@ -1,6 +1,7 @@
 import { LazyLink as Link } from "@/components/ui/lazy-link";
 import { calculatorPath } from "@/calculators/paths";
 import { ContentSection } from "@/components/ui/content-section";
+import { guidePath } from "@/guides/paths";
 import { localePath } from "@/i18n/locales";
 
 const link = "font-semibold text-brand-700 underline underline-offset-4";
@@ -78,7 +79,14 @@ export function MessCalculatorContent() {
         <ul>
           <li>Write down meals every day, in a notebook or the mess group; counting from memory at month end goes wrong.</li>
           <li>Add a guest’s meals to the member who brought them. Half meals can be counted as 0.5.</li>
-          <li>Keep receipts for bazar members did themselves, and count it both in the bazar total and in their deposit.</li>
+          <li>
+            Keep receipts for bazar members did themselves, and count it both in the bazar total and in their deposit. A
+            simple way to note every item is in{" "}
+            <Link href={localePath("en", guidePath("bazar-cost-tracking"))} className={link}>
+              how to keep a monthly bazar account
+            </Link>
+            .
+          </li>
           <li>Agree at the start of the month how fixed costs are split (equally, or by meals).</li>
           <li>
             At month end, copy the result text and share it in the mess group. For percentages, use the{" "}

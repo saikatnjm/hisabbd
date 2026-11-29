@@ -1,6 +1,7 @@
 import { LazyLink as Link } from "@/components/ui/lazy-link";
 import { calculatorPath } from "@/calculators/paths";
 import { ContentSection } from "@/components/ui/content-section";
+import { guidePath } from "@/guides/paths";
 import { localePath } from "@/i18n/locales";
 
 const link = "font-semibold text-brand-700 underline underline-offset-4";
@@ -78,6 +79,13 @@ export function UnitPriceCalculatorContent() {
           <li>Select Compare prices to see the cheapest option, the unit price of each, and how much you save.</li>
         </ol>
         <p>Everything is worked out on your phone; prices are never sent anywhere.</p>
+        <p>
+          To keep the whole month’s bazar in one place, with the price per kg and how long rice and lentils last, see{" "}
+          <Link href={localePath("en", guidePath("bazar-cost-tracking"))} className={link}>
+            how to keep a monthly bazar account
+          </Link>
+          .
+        </p>
       </ContentSection>
     </>
   );
