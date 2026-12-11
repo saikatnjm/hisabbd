@@ -2,6 +2,7 @@ import { LazyLink as Link } from "@/components/ui/lazy-link";
 import { calculatorPath } from "@/calculators/paths";
 import { ContentSection } from "@/components/ui/content-section";
 import { localePath } from "@/i18n/locales";
+import { BmiChart } from "./bmi-chart";
 
 const link = "font-semibold text-brand-700 underline underline-offset-4";
 const table = "w-full min-w-[18rem] text-left text-sm";
@@ -59,6 +60,22 @@ export function BmiExplainedGuideContentBn() {
           <li>170 সেমি, 50 কেজি: 50 ÷ 2.89 = <strong>17.3</strong>, অর্থাৎ কম ওজন।</li>
           <li>175 সেমি, 100 কেজি: 100 ÷ (1.75 × 1.75) = 100 ÷ 3.0625 = <strong>32.7</strong>, অর্থাৎ স্থূলতা ক্লাস I।</li>
         </ul>
+      </ContentSection>
+
+      <ContentSection id="chart" title="বিএমআই চার্ট: উচ্চতা ও ওজন অনুযায়ী">
+        <p>
+          বাঁ দিকে আপনার উচ্চতা (সেমি) আর ওপরে ওজন (কেজি) খুঁজুন; যেখানে মেলে সেটাই আপনার বিএমআই।{" "}
+          <strong>মোটা অক্ষরের</strong> সংখ্যাগুলো স্বাস্থ্যকর সীমায় (18.5 থেকে 24.9)। যেমন 162 সেমি উচ্চতায় 50 কেজি হলে
+          50 ÷ (1.62 × 1.62) = <strong>19.1</strong>, স্বাস্থ্যকর ওজন; 165 সেমিতে 60 কেজি হলে <strong>22.0</strong>।
+        </p>
+        <BmiChart heightLabel="সেমি" weightLabel="কেজি" />
+        <p>
+          সারির মাঝামাঝি উচ্চতা বা ওজন হলে, কিংবা ফুট-ইঞ্চি ও পাউন্ডে হিসাব করতে{" "}
+          <Link href={calculator} className={link}>
+            বিএমআই ক্যালকুলেটর
+          </Link>{" "}
+          ব্যবহার করুন।
+        </p>
       </ContentSection>
 
       <ContentSection id="feet-pounds" title="ফুট-ইঞ্চি ও পাউন্ডে বিএমআই হিসাব">

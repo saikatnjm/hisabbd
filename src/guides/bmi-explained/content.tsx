@@ -2,6 +2,7 @@ import { LazyLink as Link } from "@/components/ui/lazy-link";
 import { calculatorPath } from "@/calculators/paths";
 import { ContentSection } from "@/components/ui/content-section";
 import { localePath } from "@/i18n/locales";
+import { BmiChart } from "./bmi-chart";
 
 const link = "font-semibold text-brand-700 underline underline-offset-4";
 const table = "w-full min-w-[18rem] text-left text-sm";
@@ -60,6 +61,23 @@ export function BmiExplainedGuideContent() {
           <li>170 cm, 50 kg: 50 ÷ 2.89 = <strong>17.3</strong>, which is underweight.</li>
           <li>175 cm, 100 kg: 100 ÷ (1.75 × 1.75) = 100 ÷ 3.0625 = <strong>32.7</strong>, which is obesity class I.</li>
         </ul>
+      </ContentSection>
+
+      <ContentSection id="chart" title="BMI chart by height and weight">
+        <p>
+          Find your height (cm) on the left and your weight (kg) along the top; the number where they meet is
+          your BMI. <strong>Bold</strong> numbers are in the healthy range (18.5 to 24.9). For example, 50 kg at
+          162 cm is 50 ÷ (1.62 × 1.62) = <strong>19.1</strong>, a healthy weight, and 60 kg at 165 cm is{" "}
+          <strong>22.0</strong>.
+        </p>
+        <BmiChart heightLabel="cm" weightLabel="kg" />
+        <p>
+          For a height or weight between the rows, or in feet and pounds, use the{" "}
+          <Link href={calculator} className={link}>
+            BMI Calculator
+          </Link>
+          .
+        </p>
       </ContentSection>
 
       <ContentSection id="feet-pounds" title="Calculating BMI in feet, inches and pounds">
