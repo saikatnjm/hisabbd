@@ -2,6 +2,7 @@ import { LazyLink as Link } from "@/components/ui/lazy-link";
 import { calculatorPath } from "@/calculators/paths";
 import { ContentSection } from "@/components/ui/content-section";
 import { localePath } from "@/i18n/locales";
+import { InterestQuickTable } from "./quick-table";
 
 const link = "font-semibold text-brand-700 underline underline-offset-4";
 const table = "w-full min-w-[18rem] text-left text-sm";
@@ -42,6 +43,18 @@ export function InterestCalculatorContent() {
           <li>Compound amount = 200 × (1.10)³ = 200 × 1.331 = ৳266.20; compound interest ৳66.20.</li>
           <li>The difference is ৳66.20 − ৳60 = ৳6.20, because from the second year interest is also earned on interest.</li>
         </ol>
+      </ContentSection>
+
+      <ContentSection id="quick-answers" title="Interest on ৳50,000 and ৳1,00,000: quick table">
+        <p>
+          Simple interest for one year at common rates, and the same spread over 12 months (rounded to the
+          nearest Taka). For example, ৳50,000 at 5% a year earns ৳50,000 × 0.05 = <strong>৳2,500</strong> a year,
+          about ৳208 a month.
+        </p>
+        <InterestQuickTable
+          labels={{ rate: "Rate a year", perYear: "a year", perMonth: "a month" }}
+        />
+        <p>For other amounts, rates, several years or compound interest, use the calculator above.</p>
       </ContentSection>
 
       <ContentSection id="lakh-example" title="Example: ৳1,00,000 at 9% for 5 years">

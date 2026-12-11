@@ -11,6 +11,9 @@ export const interestCalculator: CalculatorMeta = {
   summaryBn:
     "আসল, মুনাফার হার আর সময় দিয়ে সরল ও চক্রবৃদ্ধি মুনাফা হিসাব করুন: মুনাফা, মুনাফা-আসল, দুইয়ের পার্থক্য আর বছরওয়ারি টেবিল।",
   keywords: [
+    "interest rate calculator",
+    "interest calculator",
+    "interest per month calculator",
     "simple interest calculator",
     "compound interest calculator",
     "compound interest formula",
@@ -32,7 +35,7 @@ export const interestCalculator: CalculatorMeta = {
     "মুনাফা",
   ],
   seo: {
-    title: "Simple and Compound Interest Calculator (৳) with Formula",
+    title: "Interest Rate Calculator: Simple and Compound Interest (৳)",
     description:
       "Calculate simple and compound interest in Taka with the textbook formulas I = Pnr and C = P(1 + r)ⁿ. See the amount, the difference and a yearly table.",
   },

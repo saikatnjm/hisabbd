@@ -2,6 +2,7 @@ import { LazyLink as Link } from "@/components/ui/lazy-link";
 import { calculatorPath } from "@/calculators/paths";
 import { ContentSection } from "@/components/ui/content-section";
 import { localePath } from "@/i18n/locales";
+import { InterestQuickTable } from "./quick-table";
 
 const link = "font-semibold text-brand-700 underline underline-offset-4";
 const table = "w-full min-w-[18rem] text-left text-sm";
@@ -42,6 +43,17 @@ export function InterestCalculatorContentBn() {
           <li>চক্রবৃদ্ধি মূলধন = 200 × (1.10)³ = 200 × 1.331 = ৳266.20; চক্রবৃদ্ধি মুনাফা ৳66.20।</li>
           <li>পার্থক্য ৳66.20 − ৳60 = ৳6.20। দ্বিতীয় বছর থেকে আগের মুনাফার ওপরও মুনাফা হয় বলে এই পার্থক্য।</li>
         </ol>
+      </ContentSection>
+
+      <ContentSection id="quick-answers" title="৳50,000 ও ৳1,00,000-এ মুনাফা কত: এক নজরে">
+        <p>
+          সাধারণ কয়েকটা হারে এক বছরের সরল মুনাফা, আর সেটা 12 মাসে ভাগ করলে মাসে কত (কাছাকাছি টাকায়)। যেমন ৳50,000-এ বছরে
+          5% হারে মুনাফা ৳50,000 × 0.05 = <strong>৳2,500</strong>, মাসে প্রায় ৳208।
+        </p>
+        <InterestQuickTable
+          labels={{ rate: "বার্ষিক হার", perYear: "বছরে", perMonth: "মাসে" }}
+        />
+        <p>অন্য অঙ্ক, হার, একাধিক বছর বা চক্রবৃদ্ধি মুনাফার জন্য ওপরের ক্যালকুলেটর ব্যবহার করুন।</p>
       </ContentSection>
 
       <ContentSection id="lakh-example" title="উদাহরণ: ৳1,00,000, 9% হারে 5 বছর">

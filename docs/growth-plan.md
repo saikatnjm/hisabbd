@@ -4,6 +4,22 @@ How HisabBD gets indexed, ranks for what people in Bangladesh actually search, a
 
 Items are numbered so agents can pick one up ("implement C2", "do Q1"). Shipped items are marked ✅ and listed under Status. Every new calculator must still follow the hard rules in [`../AGENTS.md`](../AGENTS.md): privacy, both languages, pure logic, and no guessed regulations.
 
+## First Search Console read (11 Dec 2026)
+
+Last 3 months: 3,410 impressions, 1 click, average position 22.1; 2,260 impressions from Bangladesh. The sitemap shows
+"Couldn't fetch" (last read 8 Nov) although `/sitemap.xml` returns 200 with all 160 URLs, and Google lists 31 pages
+indexed, 129 not. Most queries are hidden; the visible ones are exact number lookups ("weight 50 height 162",
+"bmi 22.67", "50000 5 percent interest per year", "1 lakh 1.5 interest per month"), so pages near page one now answer
+those directly:
+
+| Page | Was | Change |
+| --- | --- | --- |
+| `/guides/bmi-explained` | 664 impressions, position 15.4 | A BMI chart (150–180 cm × 45–90 kg, from the calculator's own logic); titles lead with "BMI chart" / "বিএমআই চার্ট" |
+| `/calculators/interest-calculator` | 400 impressions, position 24.9; "interest rate calculator" at 7.9 | A quick table of yearly and monthly simple interest on ৳50,000 and ৳1,00,000 at 5–12%; English title leads with "Interest Rate Calculator" |
+| `/bn/guides/percentage-calculation` | "শতাংশ বের করার নিয়ম" at 9.5 | Bangla description starts with "শতাংশ কিভাবে বের করে" |
+
+Next read: early January 2027. Discount guide (345 impressions, position 15.9) had too few visible queries to act on.
+
 ## Next: HSC results, more guides, search and answer engines (written 29 Oct 2026)
 
 **Core-value gate.** Nothing below ships unless it passes all five checks:
