@@ -1,5 +1,5 @@
 import { LazyLink as Link } from "@/components/ui/lazy-link";
-import { siteConfig } from "@/config/site";
+import { AUTHOR, siteConfig } from "@/config/site";
 import { Logo } from "@/components/layout/logo";
 import { categoryNav, legalNav } from "@/components/layout/nav-links";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
@@ -68,8 +68,13 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <Container>
         <div className="border-t border-brand-100 py-6 text-sm text-slate-600">
           <p>{t.disclaimer}</p>
-          <p className="mt-2">
-            © {COPYRIGHT_YEAR} {siteConfig.name}
+          <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>
+              © {COPYRIGHT_YEAR} {siteConfig.name}
+            </span>
+            <a href={AUTHOR.coffee} target="_blank" rel="noopener noreferrer" className={footerLinkClasses}>
+              <span aria-hidden="true">☕</span> {t.coffee}
+            </a>
           </p>
         </div>
       </Container>

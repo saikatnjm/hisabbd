@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { DEFAULT_LOCALE, HREFLANG, localePath, OG_LOCALE, type Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE, HREFLANG, localePath, LOCALES, OG_LOCALE, type Locale } from "@/i18n/locales";
 import { calculatorPath } from "./paths";
 import type { GuideMeta } from "@/guides/types";
 import type { CalculatorMeta } from "./types";
@@ -59,6 +59,7 @@ export function pageMetadata({
   path,
   locale = DEFAULT_LOCALE,
   image,
+  locales = LOCALES,
 }: {
   /** Page title without the site name (the layout template appends it). */
   title: string;
@@ -68,26 +69,32 @@ export function pageMetadata({
   locale?: Locale;
   /** The page's own social preview image; defaults to the shared OG_IMAGE. */
   image?: OgImage;
+  /**
+   * Languages the page exists in, for hreflang alternates. Defaults to both;
+   * a blog post that is only in Bangla passes ["bn"].
+   */
+  locales?: readonly Locale[];
 }): Metadata {
   const fullTitle = `${title} | ${siteConfig.name}`;
   const ogImage = image ? { ...image, ...OG_IMAGE_SIZE } : OG_IMAGE;
   const canonical = localePath(locale, path);
+  const xDefault = locales.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : (locales[0] ?? locale);
+  const otherLocales = locales.filter((l) => l !== locale);
   return {
     title,
     description,
     alternates: {
       canonical,
       languages: {
-        [HREFLANG.en]: localePath("en", path),
-        [HREFLANG.bn]: localePath("bn", path),
-        "x-default": localePath("en", path),
+        ...Object.fromEntries(locales.map((l) => [HREFLANG[l], localePath(l, path)])),
+        "x-default": localePath(xDefault, path),
       },
     },
     openGraph: {
       type: "website",
       siteName: siteConfig.name,
       locale: OG_LOCALE[locale],
-      alternateLocale: OG_LOCALE[locale === "en" ? "bn" : "en"],
+      ...(otherLocales.length > 0 ? { alternateLocale: otherLocales.map((l) => OG_LOCALE[l]) } : {}),
       url: canonical,
       title: fullTitle,
       description,

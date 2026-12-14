@@ -9,6 +9,10 @@ export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
+export function isLocale(value: string): value is Locale {
+  return (LOCALES as readonly string[]).includes(value);
+}
+
 const BN_PREFIX = "/bn";
 
 /** Prefixes a site-relative path for the locale, e.g. ("bn", "/about") → "/bn/about". */

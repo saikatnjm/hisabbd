@@ -4,6 +4,19 @@ How HisabBD gets indexed, ranks for what people in Bangladesh actually search, a
 
 Items are numbered so agents can pick one up ("implement C2", "do Q1"). Shipped items are marked ✅ and listed under Status. Every new calculator must still follow the hard rules in [`../AGENTS.md`](../AGENTS.md): privacy, both languages, pure logic, and no guessed regulations.
 
+## Blog: one post a week (started 13 Dec 2026)
+
+Dated, timely posts at `/bn/blog` (Bangla first, English optional); format and rules in [`blog.md`](blog.md). Each new post arrives as a PR for the owner to review. Pick topics 4–6 weeks before their peak.
+
+| ID | Post | Target queries | Status |
+| --- | --- | --- | --- |
+| B1 ✅ | `ramadan-bazar-budget-2027`: Ramadan 2027 bazar budget (list, unit prices, +10%, zakat) | রমজানের বাজার তালিকা, রমজানের বাজেট, ramadan bazar list, romjan bazar hisab | Live 13 Dec 2026; peak late Jan – early Feb 2027 |
+| B2 ✅ | `monthly-savings-plan-2027`: how much to save from salary, emergency fund, DPS/FDR/Sanchayapatra | মাসে কত টাকা সঞ্চয় করা উচিত, সঞ্চয়ের পরিকল্পনা, sonchoy kivabe korbo | Live 13 Dec 2026; peak January |
+| B3 | Eid ul-Fitr 2027 budget and salami: shopping, travel, bonus (salary, discount, expense split) | ঈদের বাজেট, ঈদ বোনাস হিসাব, eid salami | Publish by early Feb 2027 |
+| B4 | SSC 2027: how GPA is calculated before results, with the 4th subject | এসএসসি জিপিএ হিসাব, ssc gpa calculator 2027 | Publish ~4 weeks before results |
+| B5 | Pohela Boishakh 1434: Bangla date, halkhata and the new-year budget | পহেলা বৈশাখ 1434, বাংলা নববর্ষ তারিখ | Publish early March 2027 |
+| B6 | Budget FY2027-28: what changed for salaried people (only from the published budget, cited) | বাজেট 2027-28 আয়কর, করমুক্ত আয়সীমা | Publish the week the budget is placed (June) |
+
 ## First Search Console read (11 Dec 2026)
 
 Last 3 months: 3,410 impressions, 1 click, average position 22.1; 2,260 impressions from Bangladesh. The sitemap shows

@@ -21,6 +21,7 @@ export interface UiStrings {
     /** Breadcrumb segment for the calculators index. */
     calculators: string;
     guides: string;
+    blog: string;
     /** Label and text of the language switcher (names the OTHER language). */
     switchLocale: string;
     switchLocaleLabel: string;
@@ -80,6 +81,26 @@ export interface UiStrings {
     /** Heading of the direct answer at the top of a guide. */
     shortAnswer: string;
   };
+  blog: {
+    hubTitle: string;
+    hubIntro: string;
+    /** Badge on a listed post written in the other language. */
+    otherLanguage: string;
+    /** Heading of the calculators a post links to. */
+    tryCalculators: string;
+    morePosts: string;
+    /** Link to the RSS feed. */
+    rss: string;
+    /** Link on a calculator page to a post about it. */
+    fromBlog: (title: string) => string;
+    /** English page of a post that exists only in Bangla. */
+    notTranslated: string;
+    readInOtherLanguage: string;
+    backToBlog: string;
+    /** RSS channel title and description. */
+    feedTitle: string;
+    feedDescription: string;
+  };
   history: {
     title: string;
     /** Under the list: where it is kept. */
@@ -111,6 +132,8 @@ export interface UiStrings {
     site: string;
     disclaimer: string;
     hisabMeans: string;
+    /** Tip link to the maker (Buy Me a Coffee). */
+    coffee: string;
   };
 }
 
@@ -137,6 +160,7 @@ const en: UiStrings = {
     menu: "Menu",
     calculators: "Calculators",
     guides: "Guides",
+    blog: "Blog",
     switchLocale: "বাংলা",
     switchLocaleLabel: "বাংলায় দেখুন",
   },
@@ -191,6 +215,21 @@ const en: UiStrings = {
     moreGuides: "More guides",
     shortAnswer: "The short answer",
   },
+  blog: {
+    hubTitle: "Blog",
+    hubIntro:
+      "Timely money and everyday-maths posts for Bangladesh: Ramadan budgets, savings plans, exam season and more, each with free calculators to try.",
+    otherLanguage: "বাংলা",
+    tryCalculators: "Calculators for this post",
+    morePosts: "More posts",
+    rss: "RSS feed",
+    fromBlog: (title) => `From the blog: ${title}`,
+    notTranslated: "This post is only in Bangla for now.",
+    readInOtherLanguage: "Read it in Bangla",
+    backToBlog: "All blog posts",
+    feedTitle: "HisabBD Blog",
+    feedDescription: "New posts on money and everyday calculations in Bangladesh, from HisabBD.",
+  },
   history: {
     title: "Your recent calculations",
     savedOnDevice: "Saved only in this browser on this device. Nothing is sent to HisabBD.",
@@ -219,6 +258,7 @@ const en: UiStrings = {
     disclaimer:
       "Results are for general information. For important financial, health or academic decisions, confirm with the relevant institution or a qualified professional.",
     hisabMeans: "হিসাব = calculation.",
+    coffee: "Buy me a coffee",
   },
 };
 
@@ -245,6 +285,7 @@ const bn: UiStrings = {
     menu: "মেনু",
     calculators: "ক্যালকুলেটর",
     guides: "গাইড",
+    blog: "ব্লগ",
     switchLocale: "English",
     switchLocaleLabel: "View in English",
   },
@@ -298,6 +339,21 @@ const bn: UiStrings = {
     moreGuides: "আরও গাইড",
     shortAnswer: "সংক্ষেপে উত্তর",
   },
+  blog: {
+    hubTitle: "হিসাবBD ব্লগ",
+    hubIntro:
+      "সময়মতো দরকারি হিসাবের লেখা: রমজানের বাজেট, সঞ্চয়ের পরিকল্পনা, পরীক্ষার মৌসুম আর আরও অনেক কিছু, প্রতিটির সাথে ফ্রি ক্যালকুলেটর।",
+    otherLanguage: "English",
+    tryCalculators: "এই লেখার ক্যালকুলেটর",
+    morePosts: "আরও লেখা",
+    rss: "আরএসএস ফিড",
+    fromBlog: (title) => `ব্লগে পড়ুন: ${title}`,
+    notTranslated: "এই লেখাটি এখনো শুধু ইংরেজিতে আছে।",
+    readInOtherLanguage: "ইংরেজিতে পড়ুন",
+    backToBlog: "সব লেখা",
+    feedTitle: "হিসাবBD ব্লগ",
+    feedDescription: "বাংলাদেশের টাকা-পয়সা আর দৈনন্দিন হিসাব নিয়ে হিসাবBD-এর নতুন লেখা।",
+  },
   history: {
     title: "আপনার সাম্প্রতিক হিসাব",
     savedOnDevice: "শুধু এই ডিভাইসের এই ব্রাউজারে সংরক্ষিত। HisabBD-তে কিছুই পাঠানো হয় না।",
@@ -326,6 +382,7 @@ const bn: UiStrings = {
     disclaimer:
       "ফলাফলগুলো সাধারণ তথ্যের জন্য। গুরুত্বপূর্ণ আর্থিক, স্বাস্থ্য বা শিক্ষাসংক্রান্ত সিদ্ধান্তের আগে সংশ্লিষ্ট প্রতিষ্ঠান বা যোগ্য পেশাদারের কাছে যাচাই করে নিন।",
     hisabMeans: "হিসাব মানে ক্যালকুলেশন।",
+    coffee: "এক কাপ কফি খাওয়ান",
   },
 };
 

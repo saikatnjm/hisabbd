@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { calculatorPath, embedPath } from "@/calculators/paths";
 import { calculators, getCalculator } from "@/calculators/registry";
+import { BLOG_FEED_PATH, BLOG_PATH, blogPostPath } from "@/blog/paths";
+import { allBlogPosts, blogSlugs, getBlogPost } from "@/blog/posts";
 import { GUIDES_PATH, guidePath, guides } from "@/guides/registry";
 import { localePath, LOCALES } from "@/i18n/locales";
 import { ui } from "@/i18n/ui";
@@ -86,6 +88,57 @@ test.describe("guides", () => {
   }
 });
 
+test.describe("blog", () => {
+  for (const locale of LOCALES) {
+    test(`index, posts and feed render (${locale})`, async ({ page, request }) => {
+      const index = await page.goto(localePath(locale, BLOG_PATH));
+      expect(index?.status()).toBe(200);
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      await expect(page.getByRole("heading", { level: 1, name: ui[locale].blog.hubTitle })).toBeVisible();
+      await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute(
+        "href",
+        new RegExp(`${localePath(locale, BLOG_FEED_PATH)}$`),
+      );
+
+      // Untranslated posts are listed in the language they exist in.
+      const listedHref = (slug: string) => localePath(getBlogPost(slug, locale) ? locale : "bn", blogPostPath(slug));
+      for (const slug of blogSlugs()) {
+        expect(await page.locator(`main a[href="${listedHref(slug)}"]`).count(), slug).toBeGreaterThanOrEqual(1);
+      }
+
+      for (const slug of blogSlugs()) {
+        const href = listedHref(slug);
+        const response = await page.goto(localePath(locale, blogPostPath(slug)));
+        expect(response?.status(), slug).toBe(200);
+        const post = getBlogPost(slug, locale);
+        if (post) {
+          await expect(page.getByRole("heading", { level: 1, name: post.title })).toBeVisible();
+          expect(await page.content(), slug).toContain('"@type":"BlogPosting"');
+          for (const related of post.related) {
+            expect(await page.locator(`main a[href="${localePath(locale, calculatorPath(related))}"]`).count(), related).toBeGreaterThanOrEqual(1);
+          }
+        } else {
+          // The language switch never 404s: the page points to the existing version and isn't indexed.
+          await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+          await expect(page.locator(`main a[href="${href}"]`).first()).toBeVisible();
+        }
+      }
+
+      const feed = await request.get(localePath(locale, BLOG_FEED_PATH));
+      expect(feed.status()).toBe(200);
+      expect(feed.headers()["content-type"]).toContain("application/rss+xml");
+      const xml = await feed.text();
+      expect(xml.match(/<item>/g)?.length).toBe(blogSlugs().length);
+    });
+  }
+
+  test("footer links the blog and the maker's coffee page", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(`footer a[href="${BLOG_PATH}"]`)).toBeVisible();
+    await expect(page.locator('footer a[href="https://buymeacoffee.com/njmsaikat"]')).toBeVisible();
+  });
+});
+
 test.describe("not found", () => {
   for (const path of ["/definitely-not-a-page", "/bn/definitely-not-a-page"]) {
     test(`${path} is a 404`, async ({ page }) => {
@@ -110,6 +163,12 @@ test("sitemap lists every calculator and guide in both locales", async ({ reques
     for (const locale of LOCALES) {
       expect(paths, `${locale} ${guide.slug}`).toContain(localePath(locale, guidePath(guide.slug)));
     }
+  }
+  for (const post of allBlogPosts()) {
+    expect(paths, `${post.locale} ${post.slug}`).toContain(localePath(post.locale, blogPostPath(post.slug)));
+  }
+  for (const slug of blogSlugs()) {
+    if (!getBlogPost(slug, "en")) expect(paths, `untranslated ${slug}`).not.toContain(blogPostPath(slug));
   }
   expect(paths.some((p) => p.startsWith("/embed/")), "embeds stay out of the sitemap").toBe(false);
 });

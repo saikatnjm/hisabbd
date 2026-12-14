@@ -1,5 +1,6 @@
 import { categories } from "@/calculators/categories";
 import { CALCULATORS_PATH, categoryHref } from "@/calculators/paths";
+import { BLOG_PATH } from "@/blog/paths";
 import { GUIDES_PATH } from "@/guides/paths";
 import { localePath, type Locale } from "@/i18n/locales";
 import { ui } from "@/i18n/ui";
@@ -15,6 +16,7 @@ export function primaryNav(locale: Locale): readonly NavLink[] {
   return [
     { name: t.allCalculators, href: localePath(locale, CALCULATORS_PATH) },
     { name: t.guides, href: localePath(locale, GUIDES_PATH) },
+    { name: t.blog, href: localePath(locale, BLOG_PATH) },
     { name: t.about, href: localePath(locale, "/about") },
   ];
 }
@@ -32,6 +34,7 @@ export function legalNav(locale: Locale): readonly NavLink[] {
   return [
     { name: t.allCalculators, href: localePath(locale, CALCULATORS_PATH) },
     { name: t.guides, href: localePath(locale, GUIDES_PATH) },
+    { name: t.blog, href: localePath(locale, BLOG_PATH) },
     { name: t.about, href: localePath(locale, "/about") },
     { name: t.methodology, href: localePath(locale, "/methodology") },
     { name: t.privacy, href: localePath(locale, "/privacy") },

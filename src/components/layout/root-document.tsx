@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { AnalyticsScript } from "@/components/analytics/analytics-script";
 import { HTML_LANG, OG_LOCALE, type Locale } from "@/i18n/locales";
 import { THEME_SCRIPT } from "@/lib/theme";
+import { CONSOLE_SIGNATURE_SCRIPT } from "@/lib/console-signature";
 import "@/app/globals.css";
 
 /**
@@ -92,6 +93,7 @@ export function RootDocument({
       <body className="flex min-h-dvh flex-col bg-white font-sans text-slate-900 antialiased">
         {children}
         {analytics && <AnalyticsScript />}
+        {analytics && <script dangerouslySetInnerHTML={{ __html: CONSOLE_SIGNATURE_SCRIPT }} />}
       </body>
     </html>
   );

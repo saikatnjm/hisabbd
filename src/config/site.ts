@@ -33,6 +33,14 @@ export const siteConfig = {
   timeZone: "Asia/Dhaka",
 } as const;
 
+/** The maker, for the console signature and the footer's tip link. */
+export const AUTHOR = {
+  name: "Saikat",
+  portfolio: "https://saikatroy.netlify.app/",
+  github: "https://github.com/saikatnjm",
+  coffee: "https://buymeacoffee.com/njmsaikat",
+} as const;
+
 /** Builds an absolute URL from a site-relative path, e.g. "/age-calculator". */
 export function absoluteUrl(path = "/"): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;

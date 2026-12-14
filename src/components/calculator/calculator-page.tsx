@@ -15,6 +15,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 import { breadcrumbSchema, calculatorSchema, faqSchema } from "@/lib/seo/structured-data";
 import { guidePath, getGuidesForCalculator } from "@/guides/registry";
+import { blogPostPath } from "@/blog/paths";
+import { blogPostsForCalculator } from "@/blog/posts";
 import { absoluteUrl } from "@/config/site";
 import { formatPlainDate } from "@/lib/format";
 import { parsePlainDate } from "@/lib/plain-date";
@@ -47,6 +49,8 @@ export function CalculatorPage({
   const name = bn ? calculator.nameBn : calculator.name;
   const reviewed = calculator.updatedOn ? parsePlainDate(calculator.updatedOn) : null;
   const calculatorGuides = getGuidesForCalculator(calculator.slug);
+  // Newest two posts in this language that send readers here.
+  const calculatorPosts = blogPostsForCalculator(calculator.slug, locale).slice(0, 2);
   const crumbs = [
     { name: t.nav.home, path: localePath(locale, "/") },
     { name: t.nav.calculators, path: localePath(locale, CALCULATORS_PATH) },
@@ -109,7 +113,7 @@ export function CalculatorPage({
               </Link>
             </div>
             <CalculatorPageActions slug={calculator.slug} name={name} />
-            {calculatorGuides.length > 0 && (
+            {calculatorGuides.length + calculatorPosts.length > 0 && (
               <ul className="mt-3 space-y-1">
                 {calculatorGuides.map((guide) => (
                   <li key={guide.slug}>
@@ -118,6 +122,16 @@ export function CalculatorPage({
                       className="text-sm font-semibold text-brand-700 underline underline-offset-4"
                     >
                       {t.guides.readGuide(bn ? guide.titleBn : guide.title)}
+                    </Link>
+                  </li>
+                ))}
+                {calculatorPosts.map((post) => (
+                  <li key={post.slug}>
+                    <Link
+                      href={localePath(locale, blogPostPath(post.slug))}
+                      className="text-sm font-semibold text-brand-700 underline underline-offset-4"
+                    >
+                      {t.blog.fromBlog(post.title)}
                     </Link>
                   </li>
                 ))}

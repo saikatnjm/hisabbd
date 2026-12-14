@@ -19,6 +19,7 @@ Agents should start at [`../AGENTS.md`](../AGENTS.md) for the hard rules and com
 | [lib-reference.md](lib-reference.md) | API reference for `src/lib` (number, format, plain-date, etc.) | You need a helper's exact behaviour |
 | [development.md](development.md) | Setup, Docker, scripts, tests, env vars, deployment, troubleshooting | You are running, testing or deploying |
 | [glossary.md](glossary.md) | Bangladesh-specific and project terms | You see an unfamiliar word |
+| [blog.md](blog.md) | Blog posts: Markdown format, rules, weekly PR workflow | You are writing or reviewing a blog post |
 | [growth-plan.md](growth-plan.md) | Search and growth plan Nov 2026 – Jul 2027: indexing, new calculators backlog (N1…), technical SEO (T1…), content (C1…), distribution (D1…) | You are picking up growth or SEO work |
 
 ## Facts at a glance
