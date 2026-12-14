@@ -180,9 +180,10 @@ export interface CalculatorPageEntry {
 }
 
 /**
- * slug → page pieces, used by the /bn/calculators/[slug] route (the English
- * routes are individual files under src/app/(en)/calculators). Keep in sync
- * with `calculators` in registry.ts; the registry test checks both.
+ * slug → page pieces, used by the /embed route. Calculator pages are one
+ * route file per calculator and language (src/app/(en)/calculators and
+ * src/app/bn/calculators), so each page bundles only its own widget. Keep in
+ * sync with `calculators` in registry.ts; the registry test checks both.
  */
 export const calculatorPages: Record<string, CalculatorPageEntry> = Object.fromEntries(
   (

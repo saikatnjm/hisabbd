@@ -53,7 +53,7 @@ Full docs live in [`docs/`](docs/README.md). AI coding agents should start at [`
 
 1. Create `src/calculators/<name>/` following `age/` (or `discount/` for money inputs): `meta.ts` (English + Bangla fields and FAQs), pure `logic.ts` + `logic.test.ts`, a client widget with `en`/`bn` strings, `content.tsx` and `content.bn.tsx`.
 2. Add the meta to `calculators` in `registry.ts` and an entry to `calculatorPages` in `page-registry.tsx`.
-3. Add `src/app/(en)/calculators/<slug>/page.tsx` (copy any existing route). The `/bn` page is generated automatically.
+3. Add `src/app/(en)/calculators/<slug>/page.tsx` and `src/app/bn/calculators/<slug>/page.tsx` (copy any existing pair). One file per page keeps each page's JavaScript to its own calculator.
 4. `npm run test` checks slugs, keywords, categories, related links, Bangla fields and that the routes exist. Homepage, search, category pages, footer, sitemap and structured data pick it up automatically.
 
 Full checklist: [`docs/adding-a-calculator.md`](docs/adding-a-calculator.md).

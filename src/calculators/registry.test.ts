@@ -28,10 +28,13 @@ describe("calculator registry", () => {
     expect(validateRegistry(calculators)).toEqual([]);
   });
 
-  it("has a route for every calculator", () => {
+  it("has an English and a Bangla route for every calculator", () => {
     for (const calc of calculators) {
-      const page = join(process.cwd(), "src/app/(en)/calculators", calc.slug, "page.tsx");
-      expect(existsSync(page)).toBe(true);
+      // One file per calculator and language, so each page's bundle holds only its own widget.
+      for (const dir of ["src/app/(en)/calculators", "src/app/bn/calculators"]) {
+        const page = join(process.cwd(), dir, calc.slug, "page.tsx");
+        expect(existsSync(page), page).toBe(true);
+      }
     }
   });
 

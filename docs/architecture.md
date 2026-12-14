@@ -47,7 +47,7 @@
     │   └── bn/                   /bn/…
     │       ├── layout.tsx        ROOT layout: <RootDocument locale="bn"> (<html lang="bn">) + <LocaleShell locale="bn">
     │       ├── page.tsx, about/, privacy/, terms/, calculators/page.tsx
-    │       ├── calculators/[slug]/page.tsx        ONE dynamic route for all calculators (page-registry)
+    │       ├── calculators/<slug>/page.tsx        one file per calculator, like English (own widget only)
     │       └── categories/[category]/page.tsx
     ├── guides/               explanatory articles (see "Guides" below)
     ├── calculators/
@@ -115,18 +115,18 @@ src/calculators/<name>/
                                                ├─► related / "Try next" (getRelatedCalculators)
                                                ├─► sitemap.ts (one entry per locale, lastModified = addedOn)
                                                ├─► footer links
-                                               ├─► /bn/calculators/[slug] generateStaticParams
                                                └─► JSON-LD + <head> metadata (calculatorMetadata)
 
-<name>/{meta, widget, content, content.bn} ──► page-registry.tsx `calculatorPages` ──► /bn/calculators/[slug]
+<name>/{meta, widget, content, content.bn} ──► page-registry.tsx `calculatorPages` ──► /embed/<locale>/<slug>
 <name>/{meta, widget, content}             ──► src/app/(en)/calculators/<slug>/page.tsx (hand-written, 12 lines)
+<name>/{meta, widget, content.bn}          ──► src/app/bn/calculators/<slug>/page.tsx  (hand-written, 12 lines)
 ```
 
-`registry.ts` imports only `meta.ts` files, so it stays free of client code and can be imported by routes, the sitemap and metadata without adding JavaScript to the bundle. `page-registry.tsx` imports the components and is used only by the Bangla dynamic route.
+`registry.ts` imports only `meta.ts` files, so it stays free of client code and can be imported by routes, the sitemap and metadata without adding JavaScript to the bundle. `page-registry.tsx` imports the components and is used only by the embed route (and tests). Page routes are one file per calculator and language because a route that imports every widget bundles every widget: the old single Bangla route made each Bangla calculator page download all of them (about 150 KB gzip).
 
 Tests enforce consistency (`npm run test`):
 
-- `registry.test.ts`: `validateRegistry(calculators)` returns `[]`; every calculator has `src/app/(en)/calculators/<slug>/page.tsx`; nothing is related to itself; each category is defined exactly once.
+- `registry.test.ts`: `validateRegistry(calculators)` returns `[]`; every calculator has `src/app/(en)/calculators/<slug>/page.tsx` and `src/app/bn/calculators/<slug>/page.tsx`; nothing is related to itself; each category is defined exactly once.
 - `page-registry.test.ts`: `calculatorPages` has exactly one entry per registry calculator.
 - `featured.test.ts`: featured slugs exist.
 

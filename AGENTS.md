@@ -42,7 +42,7 @@ If Node ≥ 20.9 is available locally, the same `npm run …` scripts work direc
 4. **No guessed regulations.** Tax slabs, provident-fund rates, university grading quirks, lender fees and the like are not hard-coded. The user enters them, or the page states the assumption. Document every assumption in the comment block at the top of `logic.ts` and on the content page.
 5. **Dates are plain dates.** Use `src/lib/plain-date.ts` (`{year, month, day}` integers). Never do date arithmetic with `Date` timestamps or `days / 365`. Read "today" only via `useToday()` in client components and pass it into logic as a string.
 6. **Numbers.** Parse user input with `checkNumber` / `parseNumberInput` from `src/lib/number.ts`, which accept Bangla digits and `1,00,000` grouping. Round only for display (`roundTo`, `formatTaka`, `formatNumber`, `formatPercent`). Money is shown as `৳` with South Asian grouping.
-7. **The registry is the source of truth.** Home, search, category pages, related links, footer, sitemap, JSON-LD and `/bn` routes all derive from `src/calculators/registry.ts` and `page-registry.tsx`. Don't hand-maintain lists elsewhere.
+7. **The registry is the source of truth.** Home, search, category pages, related links, footer, sitemap, JSON-LD and embeds all derive from `src/calculators/registry.ts` and `page-registry.tsx`. Don't hand-maintain lists elsewhere. The one exception is routes: each calculator has one small route file per language (`src/app/(en)/calculators/<slug>/page.tsx` and `src/app/bn/calculators/<slug>/page.tsx`), so each page bundles only its own widget; `registry.test.ts` checks both exist.
 8. **Static only.** No server actions, API routes, runtime data fetching or new runtime dependencies without a strong reason. Current production dependencies: `next`, `react`, `react-dom`. Nothing else.
 9. **Accessibility.** Use the shared `FormField` / `AffixInput` / `SegmentedControl` / `CalculatorForm` / `CalculatorResultArea` components; they wire up labels, `aria-invalid`, `aria-describedby`, live-region announcements and focus. Use `inputMode="decimal"` with `type="text"` for numeric inputs, not `type="number"`.
 10. **Every page is an SEO landing page for a real search.** No calculator, guide or page ships unless it meets "SEO and landing-page criteria" below. This is a standing rule from the site owner. `src/calculators/seo-criteria.test.ts` enforces the measurable parts:
@@ -106,7 +106,7 @@ src/app/bn/…                   Bangla routes (/bn prefix)
 src/components/layout/root-document.tsx  <html>, font, global metadata, analytics (used by both root layouts)
 src/app/sitemap.ts, robots.ts  generated from the registry
 src/calculators/registry.ts    list of all calculators + validateRegistry()
-src/calculators/page-registry.tsx  slug → {meta, Calculator, Content, ContentBn} (drives /bn pages)
+src/calculators/page-registry.tsx  slug → {meta, Calculator, Content, ContentBn} (drives /embed pages)
 src/calculators/<name>/        meta.ts, logic.ts, logic.test.ts, <name>-calculator.tsx, content.tsx, content.bn.tsx
 src/guides/                    guide articles (/guides/<slug>): registry.ts, page-registry.tsx, <slug>/{meta,content,content.bn}
 content/blog/                  blog posts (/blog/<slug>, /bn/blog/<slug>): <slug>.bn.md (required), <slug>.en.md (optional)

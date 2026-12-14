@@ -18,7 +18,7 @@ Below, `<name>` is the folder (e.g. `vat`), `<slug>` is the URL id (e.g. `vat-ca
 - [ ] 5. Create `src/calculators/<name>/content.tsx` and `content.bn.tsx`
 - [ ] 6. Add the meta to `calculators` in `src/calculators/registry.ts`
 - [ ] 7. Add an entry to `calculatorPages` in `src/calculators/page-registry.tsx`
-- [ ] 8. Create `src/app/(en)/calculators/<slug>/page.tsx`
+- [ ] 8. Create `src/app/(en)/calculators/<slug>/page.tsx` and `src/app/bn/calculators/<slug>/page.tsx`
 - [ ] 9. If it needs a new icon, add it to `CALCULATOR_ICONS` (`types.ts`), `components/ui/icons.tsx` and the map in `components/calculator/calculator-icon.tsx`
 - [ ] 10. Optionally, add it to `featuredSlugs` (`featured.ts`) and to other calculators' `related`
 - [ ] 11. If it introduces a new category, see "New category" below
@@ -227,7 +227,27 @@ export default function VatCalculatorPage() {
 }
 ```
 
-The Bangla page `/bn/calculators/vat-calculator` is generated automatically.
+`src/app/bn/calculators/vat-calculator/page.tsx` (the same, in Bangla):
+
+```tsx
+import { VatCalculator } from "@/calculators/vat/vat-calculator";
+import { VatCalculatorContentBn } from "@/calculators/vat/content.bn";
+import { vatCalculator } from "@/calculators/vat/meta";
+import { calculatorMetadata } from "@/calculators/metadata";
+import { CalculatorPage } from "@/components/calculator/calculator-page";
+
+export const metadata = calculatorMetadata(vatCalculator, "bn");
+
+export default function BanglaVatCalculatorPage() {
+  return (
+    <CalculatorPage calculator={vatCalculator} locale="bn" content={<VatCalculatorContentBn />}>
+      <VatCalculator />
+    </CalculatorPage>
+  );
+}
+```
+
+Each calculator gets its own route file per language on purpose: a single dynamic route that imports every widget made every Bangla calculator page download all of them (about 150 KB of extra gzip JavaScript).
 
 ## New category
 
