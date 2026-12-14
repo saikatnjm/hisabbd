@@ -22,6 +22,8 @@ export interface UiStrings {
     calculators: string;
     guides: string;
     blog: string;
+    /** AmarDin, HisabBD's everyday-life app (an external site). */
+    amardin: string;
     /** Label and text of the language switcher (names the OTHER language). */
     switchLocale: string;
     switchLocaleLabel: string;
@@ -161,6 +163,7 @@ const en: UiStrings = {
     calculators: "Calculators",
     guides: "Guides",
     blog: "Blog",
+    amardin: "AmarDin",
     switchLocale: "বাংলা",
     switchLocaleLabel: "বাংলায় দেখুন",
   },
@@ -286,6 +289,7 @@ const bn: UiStrings = {
     calculators: "ক্যালকুলেটর",
     guides: "গাইড",
     blog: "ব্লগ",
+    amardin: "আমারদিন",
     switchLocale: "English",
     switchLocaleLabel: "View in English",
   },
