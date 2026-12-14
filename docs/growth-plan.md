@@ -6,7 +6,7 @@ Items are numbered so agents can pick one up ("implement C2", "do Q1"). Shipped 
 
 ## Blog: one post a week (started 13 Dec 2026)
 
-Dated, timely posts at `/bn/blog` (Bangla first, English optional); format and rules in [`blog.md`](blog.md). Each new post arrives as a PR for the owner to review. Pick topics 4–6 weeks before their peak.
+Dated, timely posts at `/bn/blog` (Bangla first, English optional); format and rules in [`blog.md`](blog.md). A weekly scheduled task writes each new post and publishes it directly to main after checking its own work (see blog.md → Weekly publishing). Pick topics 4–6 weeks before their peak.
 
 | ID | Post | Target queries | Status |
 | --- | --- | --- | --- |

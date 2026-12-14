@@ -87,4 +87,11 @@ For an English version, add `<slug>.en.md` with the same slug (description 100â€
 
 ## Weekly publishing
 
-New posts arrive as pull requests: one post per PR, on a branch named `blog/<slug>`. The PR description lists the target searches, the sources checked (with dates), and anything the reviewer should verify. CI runs `npm run check` and the smoke tests; the owner reviews the text and merges, and Vercel publishes it. Unreviewed AI-written posts are not merged automatically: thin or wrong posts hurt the whole site's standing with Google.
+The owner decided posts publish directly, with no pull-request review. A scheduled task on the owner's machine (`hisabbd-weekly-blog-post`, Mondays 10:00) writes one Bangla post a week in a scratch worktree and pushes it straight to `main`, which Vercel deploys. Because nobody reviews it first, every run must pass all of these before it pushes, and skips the week otherwise:
+
+1. **Original topic:** a real search, timely or evergreen, that no existing post or guide already answers (one page per intent).
+2. **Correct facts:** every rule-dependent claim from a fetched source, named and dated in the text; worked numbers computed with the calculator's own `logic.ts`.
+3. **Independent check:** a separate reviewer agent re-fetches the sources, checks every fact, and confirms the post is useful and not a duplicate.
+4. **Green build:** `npm run lint`, `typecheck`, `test` (the blog rules above) and `build` all pass, and the built page and feed show the post.
+
+The commit adds only the post and the Growth plan row. A thin or wrong post hurts the whole site's standing with Google, so a skipped week is always better than a weak post.
