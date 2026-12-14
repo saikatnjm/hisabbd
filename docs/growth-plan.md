@@ -8,14 +8,43 @@ Items are numbered so agents can pick one up ("implement C2", "do Q1"). Shipped 
 
 Dated, timely posts at `/bn/blog` (Bangla first, English optional); format and rules in [`blog.md`](blog.md). A weekly scheduled task writes each new post and publishes it directly to main after checking its own work (see blog.md → Weekly publishing). Pick topics 4–6 weeks before their peak.
 
-| ID | Post | Target queries | Status |
+Every post needs demand evidence before it is written (blog.md → Weekly publishing, check 1). Record it in the row.
+
+| ID | Post | Target queries (evidence) | Status |
 | --- | --- | --- | --- |
-| B1 ✅ | `ramadan-bazar-budget-2027`: Ramadan 2027 bazar budget (list, unit prices, +10%, zakat) | রমজানের বাজার তালিকা, রমজানের বাজেট, ramadan bazar list, romjan bazar hisab | Live 13 Dec 2026; peak late Jan – early Feb 2027 |
-| B2 ✅ | `monthly-savings-plan-2027`: how much to save from salary, emergency fund, DPS/FDR/Sanchayapatra | মাসে কত টাকা সঞ্চয় করা উচিত, সঞ্চয়ের পরিকল্পনা, sonchoy kivabe korbo | Live 13 Dec 2026; peak January |
-| B3 | Eid ul-Fitr 2027 budget and salami: shopping, travel, bonus (salary, discount, expense split) | ঈদের বাজেট, ঈদ বোনাস হিসাব, eid salami | Publish by early Feb 2027 |
-| B4 | SSC 2027: how GPA is calculated before results, with the 4th subject | এসএসসি জিপিএ হিসাব, ssc gpa calculator 2027 | Publish ~4 weeks before results |
-| B5 | Pohela Boishakh 1434: Bangla date, halkhata and the new-year budget | পহেলা বৈশাখ 1434, বাংলা নববর্ষ তারিখ | Publish early March 2027 |
-| B6 | Budget FY2027-28: what changed for salaried people (only from the published budget, cited) | বাজেট 2027-28 আয়কর, করমুক্ত আয়সীমা | Publish the week the budget is placed (June) |
+| B1 ✅ | `ramadan-bazar-budget-2027`: Ramadan 2027 bazar list and budget (list, unit prices, +10%, zakat) | রমজানের বাজার লিস্ট, রোজার বাজার লিস্ট, bazar list (index 152, see below; autocomplete has "রমজানের বাজার লিস্ট ২০২৬"; page one is Facebook, YouTube and thin lists, none does the budget maths) | Live 13 Dec 2026, retitled 14 Dec to "বাজার লিস্ট"; peak late Jan – early Feb 2027 |
+| B2 ✅ | `monthly-savings-plan-2027`: how much to save from salary, emergency fund, DPS/FDR/Sanchayapatra | টাকা সঞ্চয় করার উপায়, আয়ের কতটা সঞ্চয় করা উচিত (সঞ্চয় 463; "People also ask" has the second; page one is MetLife and Prothom Alo with generic tips) | Live 13 Dec 2026, retitled 14 Dec; peak January. Harder to rank: strong competitors |
+| B7 | Ramadan and Eid ul-Fitr 2027: when they start and how many days are left (date difference calculator; dates only as "subject to moon sighting", cited) | রোজা কবে ২০২৭, ঈদুল ফিতর ২০২৭ কত দিন বাকি (index 100, weekly peaks of 46–100 before each Ramadan; no HisabBD page has this intent) | **Next.** Publish early January 2027 |
+| B3 | Eid ul-Fitr 2027 budget and salami: shopping, travel, bonus (salary, discount, expense split) | ঈদ বোনাস 15, ঈদের সালামি 16 (low; autocomplete is mostly salami cards and captions, not budgets) | Optional; early Feb 2027 only if B7 does well |
+| B4 ✗ | ~~SSC 2027 GPA~~ | ssc gpa calculator 115 | Dropped: `/guides/ssc-hsc-gpa-calculation` and the calculator already answer it (one page per intent). Refresh that guide before the results instead |
+| B5 | Pohela Boishakh 1434: Bangla date, halkhata and the new-year budget | বাংলা তারিখ 1,277 (evergreen, already served by `/bn/calculators/bangla-date-converter`); "পহেলা বৈশাখ ১৪৩৪" has no autocomplete yet | Re-check in February; publish early March 2027 only if demand shows |
+| B6 | Budget FY2027-28: what changed for salaried people (only from the published budget, cited) | করমুক্ত আয়সীমা (autocomplete shows a version for every year) | Publish the week the budget is placed (June) |
+| B8 | 9th pay scale: what a grade's new salary means in hand (only after the gazette, cited) | নবম পে স্কেল 71 over 5 years but 194 over the last 12 months, rising; autocomplete asks for a "বেতন ক্যালকুলেটর" | Only once the gazette is published |
+
+### Demand check (14 Dec 2026)
+
+There is no Search Console data per query yet and no paid keyword tool, so demand comes from three free signals:
+
+1. **Google autocomplete** (bn, BD) shows which phrasings people actually type, and their year variants.
+2. **Google Trends** (Bangladesh, last 5 years) compares terms. Trends shows only relative numbers, so every comparison includes the same anchor, "রোজা কবে". Index = the term's 5-year average ÷ the anchor's × 100.
+3. **Page one of Google** shows whether HisabBD can offer something better than what ranks now.
+
+| Term | Index | Term | Index |
+| --- | --- | --- | --- |
+| age calculator | 3,472 | ssc gpa calculator | 115 |
+| বাংলা তারিখ | 1,277 | রোজা কবে (anchor) | 100 |
+| সঞ্চয় | 463 | নবম পে স্কেল | 71 (194 last 12 months) |
+| bmi calculator, gpa calculator | 367 | জমির হিসাব | 68 |
+| loan calculator | 283 | salary calculator | 30 |
+| বয়স ক্যালকুলেটর | 200 | dps calculator | 17 |
+| zakat | 170 | ঈদের সালামি / ঈদ বোনাস | 16 / 15 |
+| bazar list | 152 | এক ভরি সমান কত গ্রাম / বিকাশ ক্যাশ আউট চার্জ / যাকাত ক্যালকুলেটর | 9 / 6 / 6 |
+
+Long Bangla phrases ("রমজানের বাজার লিস্ট", "সঞ্চয় করার উপায়", "সঞ্চয়পত্রের মুনাফা", "করমুক্ত আয়সীমা", "বিদ্যুৎ বিল হিসাব") read 0 in Trends. Trends drops low-volume terms, so 0 means "small", not "none": autocomplete still lists them. What this means:
+
+- **Calculators bring the traffic.** English calculator names are searched far more than any blog topic (age calculator 3,472). Titles and pages for the calculators matter more than the blog.
+- **Use the short, common phrasing** in titles: "বাজার লিস্ট", not "বাজার বাজেট"; "টাকা সঞ্চয় করার উপায়", not "সঞ্চয়ের পরিকল্পনা". Add the Banglish form ("bazar list") as a keyword.
+- **Date questions peak hard and HisabBD can answer them.** Hence B7.
 
 ## First Search Console read (11 Dec 2026)
 

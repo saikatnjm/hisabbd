@@ -89,7 +89,12 @@ For an English version, add `<slug>.en.md` with the same slug (description 100�
 
 The owner decided posts publish directly, with no pull-request review. A scheduled task on the owner's machine (`hisabbd-weekly-blog-post`, Mondays 10:00) writes one Bangla post a week in a scratch worktree and pushes it straight to `main`, which Vercel deploys. Because nobody reviews it first, every run must pass all of these before it pushes, and skips the week otherwise:
 
-1. **Original topic:** a real search, timely or evergreen, that no existing post or guide already answers (one page per intent).
+1. **Real demand, original topic:** before writing, collect evidence that people search for it, and record it in the Growth plan row:
+   - Google autocomplete (bn, BD) lists the main phrase or a year variant of it (`https://suggestqueries.google.com/complete/search?client=firefox&hl=bn&gl=bd&q=…` returns the suggestions as JSON);
+   - Google Trends (Bangladesh, 5 years) shows interest next to the anchor term "রোজা কবে" (method in growth-plan.md → Demand check; needs a browser, so a run without one records autocomplete and page one only);
+   - page one of Google has a gap HisabBD can fill (a calculation, a worked example, a cited rule).
+
+   No evidence, no post. Use the commonest phrasing found in the title and keywords. The topic must not already be answered by a post, guide or calculator page (one page per intent).
 2. **Correct facts:** every rule-dependent claim from a fetched source, named and dated in the text; worked numbers computed with the calculator's own `logic.ts`.
 3. **Independent check:** a separate reviewer agent re-fetches the sources, checks every fact, and confirms the post is useful and not a duplicate.
 4. **Green build:** `npm run lint`, `typecheck`, `test` (the blog rules above) and `build` all pass, and the built page and feed show the post.
